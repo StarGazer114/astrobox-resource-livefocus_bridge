@@ -1,0 +1,64 @@
+{
+  "item": {
+    "id": "livefocus_bridge",
+    "restype": "canopus",
+    "name": "LiveFocus Bridge",
+    "description": "# LiveFocus Bridge\n\n将 **Android 16 原生实况通知（Live Updates）** 与 **ColorOS 流体云** 实时转换为 **小米手环 10 Pro 原厂焦点通知**，支持表盘顶部常驻焦点胶囊、通知中心 3D 进度条卡片（外卖骑手 / 网约车 / 通用进度）、原地动态刷新与结束自动清除，**100% 与小米运动健康共存**。\n\n### 核心亮点\n- **原厂焦点体验**：直接驱动固件原生 Focus V1 渲染管线，支持表盘顶部常驻胶囊与蓝/橙双色进度条。\n- **共存小米运动健康**：无需断连官方 App，通过轻量 `LF1|` 静音中转协议借道下发，普通消息完全不受影响。\n- **纯本地零联网**：配套开源 Android 伴侣 App 不申请 `INTERNET` 网络权限，全部实况解析均在本地完成。\n- **手环端自测与诊断**：内置「本地测试焦点 / 清除测试焦点」按钮，管理器状态栏直接显示挂载地址（`0c5245b1 #2/2`）与实时转换计数。\n\n### 适配设备与固件\n- **小米手环 10 Pro（国行）**：固件 `3.101.043`（已真机验证，仅适配该版本）\n\n### 使用前置条件\n1. 手环已安装并激活对应 `3.101.043` 的 **Canopus 模块管理器**。\n2. 手机安装开源伴侣 App「LiveFocus Bridge」（见下方外链 GitHub Releases），授予通知使用权与通知发送权限，并在 **小米运动健康 → 消息通知** 中开启「LiveFocus Bridge」推送。",
+    "preview": [
+      "media/cover_1200x800.png",
+      "media/real_01_watchface_capsule_336x480.png",
+      "media/real_02_focus_cards_336x480.png",
+      "media/real_03_focus_popup_336x480.png",
+      "media/preview_2_bridge_flow_1200x800.png"
+    ],
+    "icon": "media/icon_192x192.png",
+    "cover": "media/cover_1200x800.png",
+    "author": [
+      {
+        "name": "494bac43-ae08-41da-bb00-392148ce8b41",
+        "bindABAccount": true
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "开源仓库 & 审核构建指南",
+      "url": "https://github.com/StarGazer114/LiveFocus-Bridge",
+      "icon": "github-logo"
+    },
+    {
+      "title": "手机伴侣 App 下载 (Releases)",
+      "url": "https://github.com/StarGazer114/LiveFocus-Bridge/releases/latest",
+      "icon": "link"
+    }
+  ],
+  "downloads": {
+    "xmb10p": {
+      "version": "0.1.1",
+      "file_name": "downloads/livefocus_bridge-0.1.1.canopus",
+      "versionCode": 2,
+      "updatelogs": [
+        {
+          "version": "0.1.1",
+          "content": "- 精准定位 3.101.043 通知回调（0c5245b1），避开同通道来电订阅者\n- 修复 Focus V1 描述文字颜色渲染，焦点卡片更清晰\n- 管理器状态栏新增挂载地址与槽位诊断显示（0c5245b1 #2/2）\n- 支持表盘顶部胶囊、3D 外卖/打车进度条卡片与本地一键自测"
+        }
+      ],
+      "canopus": {
+        "abi": 2,
+        "targets": [
+          "xiaomi-band-10-pro-3.101.043"
+        ]
+      }
+    }
+  },
+  "ext": {
+    "bundledResources": {
+      "recommended": [
+        {
+          "type": "resource",
+          "id": "canopus_manager"
+        }
+      ]
+    }
+  }
+}
